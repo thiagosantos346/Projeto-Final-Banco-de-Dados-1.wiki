@@ -471,7 +471,7 @@ Cada uma dessa unidades, possuem um o numero do bloco que essa faz parte, e tamb
 	`FROM condominios`
 	`WHERE condominio = codigo and comdomio = 1;`
 
-##11. criação de duas visões;
+## 11. criação de duas visões;
 
 ### 11.1) Criar uma visão com todos o codigo de todos os seus contadores.
 
