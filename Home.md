@@ -30,9 +30,11 @@ Cada uma dessa unidades, possuem um o numero do bloco que essa faz parte, e tamb
   Dado uma combinação de Unidade e Condomínio se cria um boleto para controlar receitas do condomínio, e para isso usa um status que registra se esse foi pago, o numero da unidade vigente, o mês e ano do boleto, data exata do vencimento do boleto, data que esse foi pago, o valor do boleto e o valor recebido, e as observações que é usada para registrar instruções do boleto, como juros vigente em caso de vencimento ou não pagamento total.
 
 ## Modelagem Conceitual
-   ![Modelo conceitual]( https://github.com/thiagosantos346/Master/blob/master/Modelos%20Prontos/Conceitual_1.png?raw=true)
+
+   ![Modelo conceitual]( https://github.com/thiagosantos346/Master/blob/master/Modelos%20Prontos/Conceitual_1.png)
 ## Modelagem Lógica
-    ![Modelo Lógico](https://github.com/thiagosantos346/Master/blob/master/Modelos%20Prontos/model%20er%202.png?raw=true)
+
+    ![Modelo Lógico](https://github.com/thiagosantos346/Master/blob/master/Modelos%20Prontos/model%20er%202.png)
 
 ## Construção e População do Banco de Dados
  ` SET statement_timeout = 0;`
@@ -341,16 +343,16 @@ Cada uma dessa unidades, possuem um o numero do bloco que essa faz parte, e tamb
   `GRANT ALL ON SCHEMA public TO postgres;`
   `GRANT ALL ON SCHEMA public TO PUBLIC;`
 
-# ## Especificação de Operações sobre o Banco de Dados
+## Especificação de Operações sobre o Banco de Dados
 
 ## 1. Duas consultas realizando duas operações diferentes sobre conjuntos (união, interseção ou diferença);
-###1.2) Selecione o dia de todas as movimentações de blocos e unidades, maiores ou iguais ao dia 1
+### 1.2) Selecione o dia de todas as movimentações de blocos e unidades, maiores ou iguais ao dia 1
 
 `SELECT public.unidades.diavencimento  from public.unidades where public.unidades.diavencimento >= 1 `
 `UNION`
 `SELECT public.condominios.diavencimento  from public.condominios where public.condominios.diavencimento >= 1`
 
-###1.2) União de todos os avisos dos condominios junto ao seus nomes como escalar
+### 1.2) União de todos os avisos dos condominios junto ao seus nomes como escalar
 
 `SELECT public.condominios.nome FROM public.condominios`
 `UNION`
@@ -374,13 +376,13 @@ Cada uma dessa unidades, possuem um o numero do bloco que essa faz parte, e tamb
 `from public.unidades`
 `where public.unidades.bloco in (select public.blocos.codigo from public.blocos where public.blocos.nome = 'A' );`
 
-###3.2) selecione o nome todos moradores do bloco A - sem usar in
+### 3.2) selecione o nome todos moradores do bloco A - sem usar in
 
 `select public.unidades.nomemorador`
 `from public.unidades`
 `where public.unidades.bloco = any (select public.blocos.codigo from public.blocos where public.blocos.nome = 'A' );`
 
-###3.2) Existe algum algum boleto para o unidade 1 do bloco A, traga o valor dele
+### 3.2) Existe algum algum boleto para o unidade 1 do bloco A, traga o valor dele
 
 `SELECT public.boletos.valor`
 `FROM public.boletos`
@@ -390,13 +392,13 @@ Cada uma dessa unidades, possuem um o numero do bloco que essa faz parte, e tamb
 `join public.unidades  as uni on  uni.id = bole.id`
 `where uni.id = 1 and uni.bloco = 1 );`
 
-###3.3) selecione o boleto com o maior valor de todos
+### 3.3) selecione o boleto com o maior valor de todos
 
 `select public.boletos.valor, public.boletos.unidade`
 `from public.boletos `
 `where public.boletos.valor >= all ( select public.boletos.valor from public.boletos );`
 
-###3.4) Selecione todos os boletos que tem valores maiores que a media de todos os boletos por unidade
+### 3.4) Selecione todos os boletos que tem valores maiores que a media de todos os boletos por unidade
 
 `select avg(public.boletos.valor), public.boletos.unidade`
 `from public.boletos `
@@ -410,61 +412,61 @@ Cada uma dessa unidades, possuem um o numero do bloco que essa faz parte, e tamb
 
 `select * from public.condominios as cond join public.blocos as bloc on cond.codigo = bloc.codigo;`
 
-##5. duas consultas envolvendo outer joins;
+## 5. duas consultas envolvendo outer joins;
 
-###5.1) todos avisos e todas as unidades
+### 5.1) todos avisos e todas as unidades
 
 `select c.nome, a.texto from public.condominios c FULL OUTER JOIN public.avisos a on c.codigo = a.id`
 `--5.2) todos os contadores e todos condominios select c.nome, cont.nome from public.condominios c FULL OUTER JOIN public.contadores cont on c.codigo = cont.id;`
 
-##6. duas consultas envolvendo agrupamentos e agregações;
+## 6. duas consultas envolvendo agrupamentos e agregações;
 
-###6.1 - media de todos boletos por mês
+### 6.1 - media de todos boletos por mês
 
 `select avg(public.boletos.valor), boletos.mes from public.boletos group by public.boletos.mes`
 
-###6.2 - Boleto mais caro.
+### 6.2 - Boleto mais caro.
 
 `select max(public.boletos.valor) from public.boletos;`
 
-##7. uma consulta envolvendo a cláusula HAVING;
+## 7. uma consulta envolvendo a cláusula HAVING;
 
-###7.1) Quantidades de boletos agrupados por mês, nos meses anteriores a junho
+### 7.1) Quantidades de boletos agrupados por mês, nos meses anteriores a junho
 
 	`select count(*) as me, b.mes `
 	`from public.boletos as b`
 	`group by b.mes`
 	`having mes < 6;`
 
-##8. duas operações de inserção, sendo que pelo menos uma deverá envolver mais de uma tabela, isto é, tabelas envolvidas em restrições de integridade;
+## 8. duas operações de inserção, sendo que pelo menos uma deverá envolver mais de uma tabela, isto é, tabelas envolvidas em restrições de integridade;
 
-###7.1) Inserir um aviso para o condomínio 1.
+### 7.1) Inserir um aviso para o condomínio 1.
 
 `INSERT INTO public.avisos (condominio, id, resumo, datainicial, datafinal, texto) VALUES (1, 1, 'Eleições', '2018-12-21 10:24:41', '2019-12-21 10:24:41', 'Participe das Eleições de sindico');`
 
-###7.1) Inserir um bloco para o codomino 1.
+### 7.1) Inserir um bloco para o codomino 1.
 
 `INSERT INTO public.blocos (condominio, codigo, nome, nomepesquisa) VALUES (1, 1, 'A', 'Bloco A');`
 
-##9. duas operações de deleção, sendo que pelo menos uma deverá envolver mais de uma tabela, isto é, tabelas envolvidas em restrições de integridade
+## 9. duas operações de deleção, sendo que pelo menos uma deverá envolver mais de uma tabela, isto é, tabelas envolvidas em restrições de integridade
 
-###9.1) Deletando todos os boletos das unidades do bloco 1
+### 9.1) Deletando todos os boletos das unidades do bloco 1
 
 `delete from unidades using boletos where unidades.bloco = 1 and unidades.id = boletos.unidade;`
 
-###9.2) deletando todos os avisos do condomínio 1
+### 9.2) deletando todos os avisos do condomínio 1
 
 `delete from avisos as av where av.condominio = 1;`
 
-##10. duas operações de modificação, sendo que pelo menos uma deverá envolver mais de uma tabela, isto é, tabelas envolvidas em restrições de integridade;
+## 10. duas operações de modificação, sendo que pelo menos uma deverá envolver mais de uma tabela, isto é, tabelas envolvidas em restrições de integridade;
 
-###10.1) Alterando o nome do condomidio 1 para 'FLAMBOYANT'
+### 10.1) Alterando o nome do condomidio 1 para 'FLAMBOYANT'
 
 	`update condominios`
 	`set nome= 'FLAMBOYANT'`
 	`WHERE CODIGO=1;`
 
-###10.2) Alterado todos os avisos dos condominio 1
+### 10.2) Alterado todos os avisos dos condominio 1
 
 `UPDATE avisos as c`
 	`SET resumo = 'Novo'`
@@ -473,13 +475,13 @@ Cada uma dessa unidades, possuem um o numero do bloco que essa faz parte, e tamb
 
 ##11. criação de duas visões;
 
-###11.1) Criar uma visão com todos o codigo de todos os seus contadores.
+### 11.1) Criar uma visão com todos o codigo de todos os seus contadores.
 
 `CREATE VIEW CONTGERAL as `
 `select contador  ,codigo `
 `from condominios as cond inner join contadores as cont on cond.contador = cont.id;`
 
-###11.2)Criar uma visão com codigo do condomio, unidade, nome do morador e seus blocos.
+###  11.2)Criar uma visão com codigo do condomio, unidade, nome do morador e seus blocos.
 
 `create view bloc_uni as `
 `select condominio,codigo,unidade,nomemorador`
