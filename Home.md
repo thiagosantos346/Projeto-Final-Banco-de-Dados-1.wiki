@@ -34,7 +34,7 @@ Cada uma dessa unidades, possuem um o numero do bloco que essa faz parte, e tamb
    ![Modelo conceitual]( https://github.com/thiagosantos346/Master/blob/master/Modelos%20Prontos/Conceitual_1.png)
 ## Modelagem Lógica
 
-    ![](https://raw.githubusercontent.com/thiagosantos346/Master/master/Modelos%20Prontos/model_er_2.png)
+   ![Modelo Lógico](https://github.com/thiagosantos346/Master/blob/master/Modelos%20Prontos/model_er_2.png?raw=true)
    
 
 ## Construção e População do Banco de Dados
